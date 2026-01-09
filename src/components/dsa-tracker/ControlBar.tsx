@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Search, Tag, Check, Dices } from "lucide-react";
+import { Search, Check, Dices } from "lucide-react";
 
 interface ControlBarProps {
   searchQuery: string;
@@ -46,26 +46,16 @@ export const ControlBar = ({
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
       </div>
 
-      {/* Progress Badge & Filter */}
-      <div className="flex items-center gap-3 justify-end">
-        <motion.div
-          className="badge-progress"
-          whileHover={{ scale: 1.02 }}
-        >
-          <span className="font-mono text-sm whitespace-nowrap">
-            {solvedCount}/{totalCount} Done
-          </span>
-          <Check className="w-4 h-4 text-green-400" />
-        </motion.div>
-
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="btn-glow-orange"
-        >
-          <Tag className="w-5 h-5" />
-        </motion.button>
-      </div>
+      {/* Progress Badge */}
+      <motion.div
+        className="badge-progress"
+        whileHover={{ scale: 1.02 }}
+      >
+        <span className="font-mono text-sm whitespace-nowrap">
+          {solvedCount}/{totalCount} Done
+        </span>
+        <Check className="w-4 h-4 text-green-400" />
+      </motion.div>
     </motion.div>
   );
 };
