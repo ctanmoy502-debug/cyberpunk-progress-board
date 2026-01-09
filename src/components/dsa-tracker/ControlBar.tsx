@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
-import { Search, Check, Dices } from "lucide-react";
+import { Search, Check } from "lucide-react";
 
 interface ControlBarProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   solvedCount: number;
   totalCount: number;
-  onPickRandom: () => void;
 }
 
 export const ControlBar = ({
@@ -14,7 +13,6 @@ export const ControlBar = ({
   onSearchChange,
   solvedCount,
   totalCount,
-  onPickRandom,
 }: ControlBarProps) => {
   return (
     <motion.div
@@ -23,17 +21,6 @@ export const ControlBar = ({
       transition={{ delay: 0.1 }}
       className="glass-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
     >
-      {/* Pick Random Button */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={onPickRandom}
-        className="btn-glow-blue flex items-center justify-center gap-2 font-medium whitespace-nowrap"
-      >
-        <span>Pick Random</span>
-        <Dices className="w-4 h-4" />
-      </motion.button>
-
       {/* Search Input */}
       <div className="relative flex-1 min-w-0">
         <input
