@@ -76,9 +76,6 @@ export const QuestionRow = ({
           {question.links.leetcode && (
             <LinkButton href={question.links.leetcode} type="leetcode" />
           )}
-          {question.links.codingninjas && (
-            <LinkButton href={question.links.codingninjas} type="codingninjas" />
-          )}
           {question.links.gfg && (
             <LinkButton href={question.links.gfg} type="gfg" />
           )}
