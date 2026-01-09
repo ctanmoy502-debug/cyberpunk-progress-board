@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { questions, initialProgress, type UserProgress } from "./data";
 import { ControlBar } from "./ControlBar";
 import { QuestionRow } from "./QuestionRow";
-import { GlowCheckbox } from "./GlowCheckbox";
 import { NoteModal } from "./NoteModal";
 
 export const DSATracker = () => {
@@ -70,22 +69,6 @@ export const DSATracker = () => {
     });
   };
 
-  // Toggle all solved
-  const toggleAllSolved = () => {
-    const allVisible = filteredQuestions.map((q) => q.id);
-    const allSolved = allVisible.every((id) => progress.solved.includes(id));
-    
-    setProgress((prev) => ({
-      ...prev,
-      solved: allSolved
-        ? prev.solved.filter((id) => !allVisible.includes(id))
-        : [...new Set([...prev.solved, ...allVisible])],
-    }));
-  };
-
-  const allVisibleSolved = filteredQuestions.every((q) =>
-    progress.solved.includes(q.id)
-  );
 
   const activeQuestion = activeQuestionId !== null 
     ? questions.find(q => q.id === activeQuestionId) 
@@ -151,10 +134,6 @@ export const DSATracker = () => {
               <thead>
                 <tr className="border-b border-border/50">
                   <th className="py-4 px-4 text-left w-12">
-                    <GlowCheckbox
-                      checked={allVisibleSolved && filteredQuestions.length > 0}
-                      onChange={toggleAllSolved}
-                    />
                   </th>
                   <th className="py-4 px-3 text-left font-mono text-muted-foreground text-sm">
                     id
