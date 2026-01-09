@@ -46,14 +46,20 @@ export const questions: Question[] = [
   { id: 35, title: "Print elements in sorted order using row-column wise sorted matrix", links: { gfg: "https://www.geeksforgeeks.org/" }, difficulty: "Medium" }
 ];
 
+// Database-ready note schema
+export interface Note {
+  content: string;
+  lastUpdated: string; // ISO string for database compatibility
+}
+
 export interface UserProgress {
   solved: number[];
   starred: number[];
-  bookmarked: number[];
+  notes: Record<number, Note>; // questionId -> Note mapping
 }
 
 export const initialProgress: UserProgress = {
   solved: [],
   starred: [],
-  bookmarked: []
+  notes: {}
 };

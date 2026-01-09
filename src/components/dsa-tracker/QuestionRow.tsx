@@ -1,16 +1,18 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, NotebookPen } from "lucide-react";
 import { GlowCheckbox } from "./GlowCheckbox";
 import { LinkButton } from "./LinkIcons";
-import type { Question } from "./data";
+import type { Question, Note } from "./data";
 import confetti from "canvas-confetti";
 
 interface QuestionRowProps {
   question: Question;
   isSolved: boolean;
   isStarred: boolean;
+  note?: Note;
   onToggleSolved: () => void;
   onToggleStar: () => void;
+  onOpenNote: () => void;
   index: number;
 }
 
@@ -18,14 +20,17 @@ export const QuestionRow = ({
   question,
   isSolved,
   isStarred,
+  note,
   onToggleSolved,
   onToggleStar,
+  onOpenNote,
   index,
 }: QuestionRowProps) => {
   const rowId = `question-${question.id}`;
+  const hasNote = !!note?.content;
+
   const handleSolvedToggle = () => {
     if (!isSolved) {
-      // Trigger confetti only when checking
       confetti({
         particleCount: 50,
         spread: 60,
@@ -88,6 +93,24 @@ export const QuestionRow = ({
               isStarred 
                 ? 'fill-yellow-400 text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]' 
                 : 'text-muted-foreground hover:text-yellow-400/70'
+            }`}
+          />
+        </motion.button>
+      </td>
+
+      {/* Note */}
+      <td className="py-4 px-4">
+        <motion.button
+          whileHover={{ scale: 1.2 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={onOpenNote}
+          className="p-1"
+        >
+          <NotebookPen
+            className={`w-5 h-5 transition-all duration-300 ${
+              hasNote 
+                ? 'fill-blue-400/20 text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]' 
+                : 'text-muted-foreground hover:text-blue-400/70'
             }`}
           />
         </motion.button>
