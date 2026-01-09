@@ -4,10 +4,15 @@ import { questions, initialProgress, type UserProgress } from "./data";
 import { ControlBar } from "./ControlBar";
 import { QuestionRow } from "./QuestionRow";
 import { GlowCheckbox } from "./GlowCheckbox";
+import { NoteModal } from "./NoteModal";
 
 export const DSATracker = () => {
   const [progress, setProgress] = useState<UserProgress>(initialProgress);
   const [searchQuery, setSearchQuery] = useState("");
+  
+  // Note modal state
+  const [noteModalOpen, setNoteModalOpen] = useState(false);
+  const [activeQuestionId, setActiveQuestionId] = useState<number | null>(null);
 
   // Filtered questions based on search
   const filteredQuestions = useMemo(() => {
@@ -36,8 +41,36 @@ export const DSATracker = () => {
     }));
   };
 
-  // Toggle all solved
+  // Note functions
+  const openNoteModal = (questionId: number) => {
+    setActiveQuestionId(questionId);
+    setNoteModalOpen(true);
+  };
 
+  const saveNote = (questionId: number, content: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      notes: {
+        ...prev.notes,
+        [questionId]: {
+          content,
+          lastUpdated: new Date().toISOString(),
+        },
+      },
+    }));
+  };
+
+  const deleteNote = (questionId: number) => {
+    setProgress((prev) => {
+      const { [questionId]: _, ...remainingNotes } = prev.notes;
+      return {
+        ...prev,
+        notes: remainingNotes,
+      };
+    });
+  };
+
+  // Toggle all solved
   const toggleAllSolved = () => {
     const allVisible = filteredQuestions.map((q) => q.id);
     const allSolved = allVisible.every((id) => progress.solved.includes(id));
@@ -53,6 +86,10 @@ export const DSATracker = () => {
   const allVisibleSolved = filteredQuestions.every((q) =>
     progress.solved.includes(q.id)
   );
+
+  const activeQuestion = activeQuestionId !== null 
+    ? questions.find(q => q.id === activeQuestionId) 
+    : null;
 
   return (
     <div className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
@@ -82,6 +119,13 @@ export const DSATracker = () => {
               <span className="text-muted-foreground text-sm">Starred</span>
               <span className="text-yellow-400 font-mono font-semibold">
                 {progress.starred.length}
+              </span>
+            </div>
+            <div className="w-px h-4 bg-border/50" />
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground text-sm">Notes</span>
+              <span className="text-blue-400 font-mono font-semibold">
+                {Object.keys(progress.notes).length}
               </span>
             </div>
           </div>
@@ -124,6 +168,9 @@ export const DSATracker = () => {
                   <th className="py-4 px-4 text-center text-muted-foreground font-medium">
                     Star
                   </th>
+                  <th className="py-4 px-4 text-center text-muted-foreground font-medium">
+                    Note
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -133,8 +180,10 @@ export const DSATracker = () => {
                     question={question}
                     isSolved={progress.solved.includes(question.id)}
                     isStarred={progress.starred.includes(question.id)}
+                    note={progress.notes[question.id]}
                     onToggleSolved={() => toggleSolved(question.id)}
                     onToggleStar={() => toggleStar(question.id)}
+                    onOpenNote={() => openNoteModal(question.id)}
                     index={index}
                   />
                 ))}
@@ -148,8 +197,18 @@ export const DSATracker = () => {
             </div>
           )}
         </motion.div>
-
       </div>
+
+      {/* Note Modal */}
+      <NoteModal
+        isOpen={noteModalOpen}
+        onClose={() => setNoteModalOpen(false)}
+        questionId={activeQuestionId ?? 0}
+        questionTitle={activeQuestion?.title ?? ""}
+        existingNote={activeQuestionId !== null ? progress.notes[activeQuestionId] : undefined}
+        onSave={saveNote}
+        onDelete={deleteNote}
+      />
     </div>
   );
 };
