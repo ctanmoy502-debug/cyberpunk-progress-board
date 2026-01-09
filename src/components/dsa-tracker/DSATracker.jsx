@@ -1,17 +1,17 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { questions, initialProgress, type UserProgress } from "./data";
+import { questions, initialProgress } from "./data";
 import { ControlBar } from "./ControlBar";
 import { QuestionRow } from "./QuestionRow";
 import { NoteModal } from "./NoteModal";
 
 export const DSATracker = () => {
-  const [progress, setProgress] = useState<UserProgress>(initialProgress);
+  const [progress, setProgress] = useState(initialProgress);
   const [searchQuery, setSearchQuery] = useState("");
   
   // Note modal state
   const [noteModalOpen, setNoteModalOpen] = useState(false);
-  const [activeQuestionId, setActiveQuestionId] = useState<number | null>(null);
+  const [activeQuestionId, setActiveQuestionId] = useState(null);
 
   // Filtered questions based on search
   const filteredQuestions = useMemo(() => {
@@ -22,7 +22,7 @@ export const DSATracker = () => {
   }, [searchQuery]);
 
   // Toggle functions
-  const toggleSolved = (id: number) => {
+  const toggleSolved = (id) => {
     setProgress((prev) => ({
       ...prev,
       solved: prev.solved.includes(id)
@@ -31,7 +31,7 @@ export const DSATracker = () => {
     }));
   };
 
-  const toggleStar = (id: number) => {
+  const toggleStar = (id) => {
     setProgress((prev) => ({
       ...prev,
       starred: prev.starred.includes(id)
@@ -41,12 +41,12 @@ export const DSATracker = () => {
   };
 
   // Note functions
-  const openNoteModal = (questionId: number) => {
+  const openNoteModal = (questionId) => {
     setActiveQuestionId(questionId);
     setNoteModalOpen(true);
   };
 
-  const saveNote = (questionId: number, content: string) => {
+  const saveNote = (questionId, content) => {
     setProgress((prev) => ({
       ...prev,
       notes: {
@@ -59,7 +59,7 @@ export const DSATracker = () => {
     }));
   };
 
-  const deleteNote = (questionId: number) => {
+  const deleteNote = (questionId) => {
     setProgress((prev) => {
       const { [questionId]: _, ...remainingNotes } = prev.notes;
       return {

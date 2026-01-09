@@ -1,19 +1,12 @@
 import { motion } from "framer-motion";
 import { Search, Check } from "lucide-react";
 
-interface ControlBarProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
-  solvedCount: number;
-  totalCount: number;
-}
-
 export const ControlBar = ({
   searchQuery,
   onSearchChange,
   solvedCount,
   totalCount,
-}: ControlBarProps) => {
+}) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}

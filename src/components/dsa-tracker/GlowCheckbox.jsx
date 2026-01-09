@@ -1,12 +1,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-interface GlowCheckboxProps {
-  checked: boolean;
-  onChange: () => void;
-}
-
-export const GlowCheckbox = ({ checked, onChange }: GlowCheckboxProps) => {
+export const GlowCheckbox = ({ checked, onChange }) => {
   return (
     <motion.button
       onClick={onChange}
