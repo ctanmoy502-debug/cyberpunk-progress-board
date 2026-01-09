@@ -36,16 +36,8 @@ export const DSATracker = () => {
     }));
   };
 
-  const toggleBookmark = (id: number) => {
-    setProgress((prev) => ({
-      ...prev,
-      bookmarked: prev.bookmarked.includes(id)
-        ? prev.bookmarked.filter((i) => i !== id)
-        : [...prev.bookmarked, id],
-    }));
-  };
-
   // Toggle all solved
+
   const toggleAllSolved = () => {
     const allVisible = filteredQuestions.map((q) => q.id);
     const allSolved = allVisible.every((id) => progress.solved.includes(id));
@@ -65,17 +57,34 @@ export const DSATracker = () => {
   return (
     <div className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header / Breadcrumb */}
+        {/* Header with Stats */}
         <motion.header
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center py-6"
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6"
         >
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
             <span className="text-primary">Topics</span>
             <span className="text-muted-foreground/40">/</span>
             <span className="text-foreground">Array</span>
           </h1>
+          
+          {/* Stats Badge - Top Right */}
+          <div className="flex items-center gap-4 glass-card px-4 py-2">
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground text-sm">Progress</span>
+              <span className="text-primary font-mono font-semibold">
+                {Math.round((progress.solved.length / questions.length) * 100)}%
+              </span>
+            </div>
+            <div className="w-px h-4 bg-border/50" />
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground text-sm">Starred</span>
+              <span className="text-yellow-400 font-mono font-semibold">
+                {progress.starred.length}
+              </span>
+            </div>
+          </div>
         </motion.header>
 
         {/* Control Bar */}
@@ -115,9 +124,6 @@ export const DSATracker = () => {
                   <th className="py-4 px-4 text-center text-muted-foreground font-medium">
                     Star
                   </th>
-                  <th className="py-4 px-4 text-center text-muted-foreground font-medium w-12">
-                    {/* Bookmark header */}
-                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -127,10 +133,8 @@ export const DSATracker = () => {
                     question={question}
                     isSolved={progress.solved.includes(question.id)}
                     isStarred={progress.starred.includes(question.id)}
-                    isBookmarked={progress.bookmarked.includes(question.id)}
                     onToggleSolved={() => toggleSolved(question.id)}
                     onToggleStar={() => toggleStar(question.id)}
-                    onToggleBookmark={() => toggleBookmark(question.id)}
                     index={index}
                   />
                 ))}
@@ -145,28 +149,6 @@ export const DSATracker = () => {
           )}
         </motion.div>
 
-        {/* Footer Stats */}
-        <motion.footer
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-center text-muted-foreground text-sm py-4"
-        >
-          <p>
-            Progress:{" "}
-            <span className="text-primary font-mono">
-              {Math.round((progress.solved.length / questions.length) * 100)}%
-            </span>{" "}
-            • Starred:{" "}
-            <span className="text-yellow-400 font-mono">
-              {progress.starred.length}
-            </span>{" "}
-            • Bookmarked:{" "}
-            <span className="text-teal-400 font-mono">
-              {progress.bookmarked.length}
-            </span>
-          </p>
-        </motion.footer>
       </div>
     </div>
   );

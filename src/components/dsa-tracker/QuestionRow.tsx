@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, Bookmark } from "lucide-react";
+import { Star } from "lucide-react";
 import { GlowCheckbox } from "./GlowCheckbox";
 import { LinkButton } from "./LinkIcons";
 import type { Question } from "./data";
@@ -9,10 +9,8 @@ interface QuestionRowProps {
   question: Question;
   isSolved: boolean;
   isStarred: boolean;
-  isBookmarked: boolean;
   onToggleSolved: () => void;
   onToggleStar: () => void;
-  onToggleBookmark: () => void;
   index: number;
 }
 
@@ -20,10 +18,8 @@ export const QuestionRow = ({
   question,
   isSolved,
   isStarred,
-  isBookmarked,
   onToggleSolved,
   onToggleStar,
-  onToggleBookmark,
   index,
 }: QuestionRowProps) => {
   const rowId = `question-${question.id}`;
@@ -92,24 +88,6 @@ export const QuestionRow = ({
               isStarred 
                 ? 'fill-yellow-400 text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]' 
                 : 'text-muted-foreground hover:text-yellow-400/70'
-            }`}
-          />
-        </motion.button>
-      </td>
-
-      {/* Bookmark */}
-      <td className="py-4 px-4">
-        <motion.button
-          whileHover={{ scale: 1.2 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={onToggleBookmark}
-          className="p-1"
-        >
-          <Bookmark
-            className={`w-5 h-5 transition-all duration-300 ${
-              isBookmarked 
-                ? 'fill-teal-400 text-teal-400 drop-shadow-[0_0_8px_rgba(45,212,191,0.5)]' 
-                : 'text-muted-foreground hover:text-teal-400/70'
             }`}
           />
         </motion.button>
