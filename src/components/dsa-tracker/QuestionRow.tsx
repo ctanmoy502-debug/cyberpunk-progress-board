@@ -73,11 +73,8 @@ export const QuestionRow = ({
       {/* Links */}
       <td className="py-4 px-4">
         <div className="flex items-center gap-2">
-          {question.links.leetcode && (
-            <LinkButton href={question.links.leetcode} type="leetcode" />
-          )}
           {question.links.gfg && (
-            <LinkButton href={question.links.gfg} type="gfg" />
+            <LinkButton href={question.links.gfg} />
           )}
         </div>
       </td>
