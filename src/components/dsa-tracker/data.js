@@ -1,13 +1,4 @@
-export interface Question {
-  id: number;
-  title: string;
-  links: {
-    gfg?: string;
-  };
-  difficulty: 'Easy' | 'Medium' | 'Hard';
-}
-
-export const questions: Question[] = [
+export const questions = [
   { id: 0, title: "Reverse the array", links: { gfg: "https://www.geeksforgeeks.org/" }, difficulty: "Easy" },
   { id: 1, title: "Find the maximum and minimum element in an array", links: { gfg: "https://www.geeksforgeeks.org/" }, difficulty: "Easy" },
   { id: 2, title: 'Find the "Kth" max and min element of an array', links: { gfg: "https://www.geeksforgeeks.org/" }, difficulty: "Medium" },
@@ -46,19 +37,7 @@ export const questions: Question[] = [
   { id: 35, title: "Print elements in sorted order using row-column wise sorted matrix", links: { gfg: "https://www.geeksforgeeks.org/" }, difficulty: "Medium" }
 ];
 
-// Database-ready note schema
-export interface Note {
-  content: string;
-  lastUpdated: string; // ISO string for database compatibility
-}
-
-export interface UserProgress {
-  solved: number[];
-  starred: number[];
-  notes: Record<number, Note>; // questionId -> Note mapping
-}
-
-export const initialProgress: UserProgress = {
+export const initialProgress = {
   solved: [],
   starred: [],
   notes: {}

@@ -1,17 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Save, Trash2 } from "lucide-react";
-import type { Note } from "./data";
-
-interface NoteModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  questionId: number;
-  questionTitle: string;
-  existingNote?: Note;
-  onSave: (questionId: number, content: string) => void;
-  onDelete: (questionId: number) => void;
-}
 
 export const NoteModal = ({
   isOpen,
@@ -21,7 +10,7 @@ export const NoteModal = ({
   existingNote,
   onSave,
   onDelete,
-}: NoteModalProps) => {
+}) => {
   const [content, setContent] = useState(existingNote?.content || "");
 
   // Sync content when modal opens with different note
@@ -41,7 +30,7 @@ export const NoteModal = ({
     onClose();
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e) => {
     if (e.key === "Escape") {
       onClose();
     }

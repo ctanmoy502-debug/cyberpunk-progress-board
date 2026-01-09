@@ -2,19 +2,7 @@ import { motion } from "framer-motion";
 import { Star, NotebookPen } from "lucide-react";
 import { GlowCheckbox } from "./GlowCheckbox";
 import { LinkButton } from "./LinkIcons";
-import type { Question, Note } from "./data";
 import confetti from "canvas-confetti";
-
-interface QuestionRowProps {
-  question: Question;
-  isSolved: boolean;
-  isStarred: boolean;
-  note?: Note;
-  onToggleSolved: () => void;
-  onToggleStar: () => void;
-  onOpenNote: () => void;
-  index: number;
-}
 
 export const QuestionRow = ({
   question,
@@ -25,7 +13,7 @@ export const QuestionRow = ({
   onToggleStar,
   onOpenNote,
   index,
-}: QuestionRowProps) => {
+}) => {
   const rowId = `question-${question.id}`;
   const hasNote = !!note?.content;
 
