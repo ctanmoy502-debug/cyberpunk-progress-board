@@ -58,22 +58,6 @@ export const DSATracker = () => {
     }));
   };
 
-  // Pick random unsolved question
-  const pickRandom = () => {
-    const unsolved = questions.filter((q) => !progress.solved.includes(q.id));
-    if (unsolved.length === 0) return;
-    
-    const random = unsolved[Math.floor(Math.random() * unsolved.length)];
-    const element = document.getElementById(`question-${random.id}`);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "center" });
-      element.classList.add("ring-2", "ring-primary", "ring-offset-2", "ring-offset-background");
-      setTimeout(() => {
-        element.classList.remove("ring-2", "ring-primary", "ring-offset-2", "ring-offset-background");
-      }, 2000);
-    }
-  };
-
   const allVisibleSolved = filteredQuestions.every((q) =>
     progress.solved.includes(q.id)
   );
@@ -100,7 +84,6 @@ export const DSATracker = () => {
           onSearchChange={setSearchQuery}
           solvedCount={progress.solved.length}
           totalCount={questions.length}
-          onPickRandom={pickRandom}
         />
 
         {/* Questions Table */}
