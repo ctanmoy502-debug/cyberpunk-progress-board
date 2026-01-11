@@ -84,9 +84,9 @@ export const DSATracker = () => {
           className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6"
         >
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            <span className="text-primary">Topics</span>
+            <span className="text-primary">CODING</span>
             <span className="text-muted-foreground/40">/</span>
-            <span className="text-foreground">Array</span>
+            <span className="text-foreground">SHEET</span>
           </h1>
           
           {/* Stats Badge - Top Right */}

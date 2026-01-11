@@ -1,73 +1,259 @@
-# Welcome to your Lovable project
+# 🚀 Cyberpunk Progress Board
 
-## Project info
+A futuristic, cyberpunk-themed DSA (Data Structures & Algorithms) question tracker with a sleek glassmorphic UI. Track your coding progress, star important questions, and take notes—all in a visually stunning interface.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![React](https://img.shields.io/badge/React-18.3.1-61dafb.svg)
+![Vite](https://img.shields.io/badge/Vite-5.4.19-646cff.svg)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4.17-38bdf8.svg)
 
-## How can I edit this code?
+## ✨ Features
 
-There are several ways of editing your application.
+- **📊 Progress Tracking**: Visual progress indicators showing completion percentage
+- **⭐ Star Questions**: Mark important questions for quick access
+- **📝 Note Taking**: Add, edit, and delete notes for each question with markdown support
+- **🔍 Real-time Search**: Filter questions instantly as you type
+- **🎨 Glassmorphic UI**: Modern cyberpunk-themed design with smooth animations
+- **📱 Fully Responsive**: Optimized for desktop, tablet, and mobile devices
+- **🌙 Dark Mode Ready**: Built with a dark-first design approach
+- **⚡ Lightning Fast**: Powered by Vite for instant hot module replacement
 
-**Use Lovable**
+## 🛠️ Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Core Framework
+- **React 18.3.1** - UI library for building interactive interfaces
+- **Vite 5.4.19** - Next-generation frontend build tool
+- **React Router DOM 6.30.1** - Client-side routing
 
-Changes made via Lovable will be committed automatically to this repo.
+### Styling & UI
+- **TailwindCSS 3.4.17** - Utility-first CSS framework
+- **Framer Motion 12.25.0** - Animation library for smooth transitions
+- **Radix UI** - Unstyled, accessible component primitives
+  - Dialog, Tooltip, Checkbox, Tabs, and 20+ other components
+- **Lucide React** - Beautiful, consistent icon set
+- **class-variance-authority** - Type-safe variant management
+- **tailwind-merge** - Intelligent Tailwind class merging
+- **tailwindcss-animate** - Animation utilities
 
-**Use your preferred IDE**
+### State Management & Data
+- **TanStack Query (React Query) 5.83.0** - Powerful async state management
+- **React Hook Form 7.61.1** - Performant form handling
+- **Zod 3.25.76** - TypeScript-first schema validation
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Additional Features
+- **canvas-confetti** - Celebration effects
+- **Sonner** - Toast notifications
+- **next-themes** - Theme management
+- **date-fns** - Modern date utility library
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Development Tools
+- **ESLint** - Code linting
+- **PostCSS** - CSS processing
+- **Autoprefixer** - Automatic vendor prefixing
+- **@vitejs/plugin-react-swc** - Fast React refresh with SWC
 
-Follow these steps:
+## 📦 Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Prerequisites
+- Node.js 16+ or Bun
+- npm, yarn, or bun package manager
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Setup
 
-# Step 3: Install the necessary dependencies.
-npm i
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd cyberpunk-progress-board
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   bun install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   bun dev
+   ```
+
+4. **Open your browser**
+   Navigate to `http://localhost:8080`
+
+## 🚀 Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server on port 8080 |
+| `npm run build` | Build for production |
+| `npm run build:dev` | Build in development mode |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint for code quality |
+
+## 📁 Project Structure
+
+```
+cyberpunk-progress-board/
+├── public/                 # Static assets
+├── src/
+│   ├── components/
+│   │   ├── dsa-tracker/   # Main tracker components
+│   │   │   ├── DSATracker.jsx      # Main tracker container
+│   │   │   ├── QuestionRow.jsx     # Individual question row
+│   │   │   ├── ControlBar.jsx      # Search and controls
+│   │   │   ├── NoteModal.jsx       # Note editing modal
+│   │   │   ├── GlowCheckbox.jsx    # Custom checkbox
+│   │   │   ├── LinkIcons.jsx       # Question link icons
+│   │   │   └── data.js             # Questions data
+│   │   ├── ui/            # Reusable UI components (shadcn/ui)
+│   │   └── NavLink.jsx    # Navigation link component
+│   ├── hooks/             # Custom React hooks
+│   ├── lib/               # Utility functions
+│   ├── pages/             # Page components
+│   │   ├── Index.jsx      # Home page
+│   │   └── NotFound.jsx   # 404 page
+│   ├── App.jsx            # Root application component
+│   ├── main.jsx           # Application entry point
+│   └── index.css          # Global styles
+├── index.html             # HTML template
+├── vite.config.js         # Vite configuration
+├── tailwind.config.js     # Tailwind configuration
+├── postcss.config.js      # PostCSS configuration
+├── eslint.config.js       # ESLint configuration
+└── package.json           # Project dependencies
 ```
 
-**Edit a file directly in GitHub**
+## 🎨 Key Components
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### DSATracker
+The main component that orchestrates the entire tracker functionality:
+- Manages state for solved questions, starred items, and notes
+- Handles search filtering
+- Coordinates between child components
 
-**Use GitHub Codespaces**
+### QuestionRow
+Individual question display with:
+- Checkbox for marking as solved
+- Question title and ID
+- External links (LeetCode, YouTube, etc.)
+- Star toggle
+- Note indicator and editor
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### NoteModal
+Full-featured note editor with:
+- Markdown support
+- Auto-save functionality
+- Delete confirmation
+- Timestamp tracking
 
-## What technologies are used for this project?
+### ControlBar
+Search and statistics display:
+- Real-time question filtering
+- Progress visualization
+- Quick stats overview
 
-This project is built with:
+## 🎯 Features in Detail
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Progress Tracking
+- Automatic calculation of completion percentage
+- Visual progress indicators
+- Persistent state (can be extended with localStorage)
 
-## How can I deploy this project?
+### Question Management
+- Comprehensive DSA question database
+- External resource links (LeetCode, YouTube, Articles)
+- Difficulty indicators
+- Topic categorization
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+### Note System
+- Rich text note editor
+- Per-question notes
+- Last updated timestamps
+- Easy note deletion
 
-## Can I connect a custom domain to my Lovable project?
+### Search & Filter
+- Instant search across question titles
+- Case-insensitive matching
+- Real-time results
 
-Yes, you can!
+## 🎨 Customization
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### Adding Questions
+Edit `src/components/dsa-tracker/data.js`:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```javascript
+export const questions = [
+  {
+    id: 1,
+    title: "Your Question Title",
+    links: {
+      leetcode: "https://leetcode.com/problems/...",
+      youtube: "https://youtube.com/...",
+      article: "https://..."
+    }
+  },
+  // ... more questions
+];
+```
+
+### Styling
+- Global styles: `src/index.css`
+- Tailwind config: `tailwind.config.js`
+- Component-specific styles: Use Tailwind utility classes
+
+### Theme Colors
+Modify `tailwind.config.js` to customize the cyberpunk color scheme:
+
+```javascript
+theme: {
+  extend: {
+    colors: {
+      primary: "hsl(var(--primary))",
+      // ... customize colors
+    }
+  }
+}
+```
+
+## 🌐 Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## 📝 License
+
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 🙏 Acknowledgments
+
+- Built with [Vite](https://vitejs.dev/)
+- UI components from [shadcn/ui](https://ui.shadcn.com/)
+- Icons from [Lucide](https://lucide.dev/)
+- Animations powered by [Framer Motion](https://www.framer.com/motion/)
+
+## 📧 Contact
+
+For questions or feedback, please open an issue on GitHub.
+
+---
+
+**Made with ❤️ and ⚡ by the cyberpunk coding community**

@@ -51,9 +51,8 @@ export const QuestionRow = ({
       {/* Question Title */}
       <td className="py-4 px-4">
         <span
-          className={`text-foreground transition-all duration-300 ${
-            isSolved ? 'line-through-animated text-muted-foreground' : ''
-          }`}
+          className={`text-foreground transition-all duration-300 ${isSolved ? 'line-through-animated text-muted-foreground' : ''
+            }`}
         >
           {question.title}
         </span>
@@ -61,47 +60,49 @@ export const QuestionRow = ({
 
       {/* Links */}
       <td className="py-4 px-4">
-        <div className="flex items-center gap-2">
-          {question.links.gfg && (
-            <LinkButton href={question.links.gfg} />
+        <div className="flex items-center justify-center gap-2">
+          {question.links.leetcode && (
+            <LinkButton href={question.links.leetcode} />
           )}
         </div>
       </td>
 
       {/* Star */}
       <td className="py-4 px-4">
-        <motion.button
-          whileHover={{ scale: 1.2 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={onToggleStar}
-          className="p-1"
-        >
-          <Star
-            className={`w-5 h-5 transition-all duration-300 ${
-              isStarred 
-                ? 'fill-yellow-400 text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]' 
+        <div className="flex items-center justify-center">
+          <motion.button
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={onToggleStar}
+            className="p-1"
+          >
+            <Star
+              className={`w-5 h-5 transition-all duration-300 ${isStarred
+                ? 'fill-yellow-400 text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]'
                 : 'text-muted-foreground hover:text-yellow-400/70'
-            }`}
-          />
-        </motion.button>
+                }`}
+            />
+          </motion.button>
+        </div>
       </td>
 
       {/* Note */}
       <td className="py-4 px-4">
-        <motion.button
-          whileHover={{ scale: 1.2 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={onOpenNote}
-          className="p-1"
-        >
-          <NotebookPen
-            className={`w-5 h-5 transition-all duration-300 ${
-              hasNote 
-                ? 'fill-blue-400/20 text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]' 
+        <div className="flex items-center justify-center">
+          <motion.button
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={onOpenNote}
+            className="p-1"
+          >
+            <NotebookPen
+              className={`w-5 h-5 transition-all duration-300 ${hasNote
+                ? 'fill-blue-400/20 text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]'
                 : 'text-muted-foreground hover:text-blue-400/70'
-            }`}
-          />
-        </motion.button>
+                }`}
+            />
+          </motion.button>
+        </div>
       </td>
     </motion.tr>
   );
